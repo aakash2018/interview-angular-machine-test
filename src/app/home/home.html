@@ -1,0 +1,43 @@
+<ng-container class="min-h-screen text-white">
+	<!-- Navigation -->
+	<app-navbar></app-navbar>
+	<!-- Hero Section -->
+	<app-hero-section-one></app-hero-section-one>
+	<!-- Main Content -->
+	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 pb-12 bg-[#0a0e1f]">
+		<!-- Cards Grid -->
+		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+			@if(loading()==true){
+			@for (item of lists.slice(0,4); track item._id) {
+			<div class="group relative cursor-pointer" (click)="goToDetail(item?._id)">
+				<div
+					class="absolute -inset-0.5 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-2xl blur opacity-75 group-hover:opacity-100 transition duration-200">
+				</div>
+				<div class="relative rounded-2xl p-3 h-full  bg-gradient-to-r from-cyan-500 to-purple-600">
+					<div class="aspect-square rounded-xl overflow-hidden mb-3 bg-slate-800">
+						<img src="{{imageUrl}}{{ item?.Image[0] }}" alt="Sci-fi" class="w-full h-full object-cover">
+					</div>
+					<h3 class="text-white font-semibold text-sm mb-3 px-1">{{ item?.Title }}</h3>
+					<div class="bg-white rounded-full py-2 px-4 text-center">
+						<span [ngClass]="{
+											'text-blue-600 font-bold text-sm': item?.Status === 'Published',
+											'text-amber-500 font-bold text-sm': item?.Status === 'In Progress',
+											'text-green-500 font-bold text-sm': item?.Status === 'Completed',
+											'text-red-500 font-bold text-sm': item?.Status === 'Draft'
+								}">
+							{{ item?.Status }}
+						</span>
+					</div>
+				</div>
+			</div>
+			} @empty {
+			<p>No card Found...</p>
+			} 
+			}
+		</div>
+		<!-- Pagination -->
+
+		<!-- <app-pagination></app-pagination> -->
+	</div>
+
+</ng-container>
